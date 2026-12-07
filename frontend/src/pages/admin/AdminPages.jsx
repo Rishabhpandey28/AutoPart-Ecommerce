@@ -1425,7 +1425,6 @@ export function SettingsPage() {
   };
 
   const fields = [
-    ["storeName", "Store name"],
     [
       "whatsapp",
       "WhatsApp number (country code + number, no + or spaces)",

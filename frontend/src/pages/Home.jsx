@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Truck,
@@ -138,16 +139,16 @@ export default function Home() {
             : categories.map(({ _id, name }) => {
                 const Icon = ICONS[name] || Cog;
                 return (
-                  <a
-                    key={_id}
-                    href={`/category/${name.toLowerCase().replace(/\W+/g, "-")}`}
-                    className="group flex flex-col items-center gap-3 rounded-xl border bg-white p-5 text-center transition hover:border-orange-500 hover:shadow-md"
-                  >
+<Link
+  key={_id}
+  to={`/shop?category=${encodeURIComponent(name)}`}
+  className="group flex flex-col items-center gap-3 rounded-xl border bg-white p-5 text-center transition hover:border-orange-500 hover:shadow-md"
+>
                     <span className="rounded-full bg-gray-100 p-4 text-gray-700 transition group-hover:bg-orange-500 group-hover:text-white">
                       <Icon size={28} />
                     </span>
                     <span className="text-sm font-semibold text-gray-800">{name}</span>
-                  </a>
+                  </Link>
                 );
               })}
         </div>

@@ -4,6 +4,7 @@ import {
   Route,
   Outlet,
   Link,
+  Navigate,
   useLocation,
 } from "react-router-dom";
 import Footer from "./components/Footer"
@@ -93,10 +94,7 @@ export default function App() {
             <Route path="/categories" element={<AllCategories />} />
             <Route path="/product/:id" element={<ProductDetail />} />
 
-            <Route
-              path="/category/:name"
-              element={<Placeholder title="Category" />}
-            />
+<Route path="/category/:name" element={<Navigate to="/shop" replace />} />
 
             <Route path="/deals" element={<DealsPage />} />
 
