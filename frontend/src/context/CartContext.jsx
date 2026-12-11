@@ -25,13 +25,16 @@ const addToCart = (product, quantity = 1) => {
   const newQuantity = currentQuantity + quantity;
   const availableStock = Number(product.stock) || 0;
 
-  // Check stock before adding
   if (newQuantity > availableStock) {
-    return;
+    return false;
   }
 
   setCartItems((current) => {
-    if (existing) {
+    const itemExists = current.find(
+      (item) => item._id === product._id
+    );
+
+    if (itemExists) {
       return current.map((item) =>
         item._id === product._id
           ? { ...item, quantity: newQuantity, stock: availableStock }
@@ -42,10 +45,10 @@ const addToCart = (product, quantity = 1) => {
     return [...current, { ...product, quantity }];
   });
 
-  // Vibrate after successful add-to-cart validation
-  if ("vibrate" in navigator) {
-    navigator.vibrate(100);
-  }
+  // Phone vibration
+  navigator.vibrate?.(100);
+
+  return true;
 };
 
  
