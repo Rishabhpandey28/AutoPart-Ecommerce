@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ShoppingBag, Truck } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { api } from "../lib/api";
-
+import { playOrderSuccessSound } from "../utils/playOrderSound";
 export default function Checkout() {
   const navigate = useNavigate();
 
@@ -94,6 +94,7 @@ const result = await api.post("/orders", payload);
 if (!result?._id) {
   throw new Error("Order was not confirmed by the server.");
 }
+playOrderSuccessSound();
 
 navigate(`/order-success/${result._id}`, {
   state: {

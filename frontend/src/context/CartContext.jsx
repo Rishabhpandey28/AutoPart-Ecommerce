@@ -17,19 +17,20 @@ export function CartProvider({ children }) {
 
 
 const addToCart = (product, quantity = 1) => {
+  const existing = cartItems.find(
+    (item) => item._id === product._id
+  );
+
+  const currentQuantity = existing?.quantity || 0;
+  const newQuantity = currentQuantity + quantity;
+  const availableStock = Number(product.stock) || 0;
+
+  // Check stock before adding
+  if (newQuantity > availableStock) {
+    return;
+  }
+
   setCartItems((current) => {
-    const existing = current.find(
-      (item) => item._id === product._id
-    );
-
-    const currentQuantity = existing?.quantity || 0;
-    const newQuantity = currentQuantity + quantity;
-    const availableStock = Number(product.stock) || 0;
-
-    if (newQuantity > availableStock) {
-      return current;
-    }
-
     if (existing) {
       return current.map((item) =>
         item._id === product._id
@@ -40,6 +41,11 @@ const addToCart = (product, quantity = 1) => {
 
     return [...current, { ...product, quantity }];
   });
+
+  // Vibrate after successful add-to-cart validation
+  if ("vibrate" in navigator) {
+    navigator.vibrate(100);
+  }
 };
 
  
@@ -88,7 +94,6 @@ const updateQuantity = (productId, quantity) => {
   );
 
   const cartSavings = cartMrp - cartTotal;
-
   return (
     <CartContext.Provider
       value={{
