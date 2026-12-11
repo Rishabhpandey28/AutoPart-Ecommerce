@@ -148,6 +148,17 @@ export default function Footer() {
               FOUR FOLD Marketing Agency
             </a>
           </p>
+          <button
+  onClick={() => {
+    if (navigator.vibrate) {
+      navigator.vibrate([100, 50, 100]);
+    } else {
+      alert("Vibration API not supported");
+    }
+  }}
+>
+  Test Vibration
+</button>
         </div>
       </div>
     </footer>
